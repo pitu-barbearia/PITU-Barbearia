@@ -227,7 +227,7 @@ footer a{color:var(--gold2);font-weight:700;text-decoration:none}
     <div class="hero-in">
       <p class="kicker">Marcos Vinícius • Pitu</p>
       <h1><span class="brand-name" id="openLoginHero" role="button" tabindex="0" title="Área do Marcos — entrar">Marcos</span></h1>
-      <p class="sub">Cabelo, barba e sobrancelha com acabamento de alto nível em Maringá, na Serra. Escolha os serviços, o dia e o horário — e confirme em segundos pelo WhatsApp.</p>
+      <p class="sub">Cabelo, barba e sobrancelha em Maringá</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="#agendar">✂ AGENDAR HORÁRIO</a>
         <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
@@ -272,13 +272,6 @@ footer a{color:var(--gold2);font-weight:700;text-decoration:none}
 
   <!-- SERVIÇOS -->
   <section id="servicos">
-    <div class="gold-line"></div>
-    <div class="sec-head">
-      <div>
-        <h2>Serviços</h2>
-        <p>São 7 opções: 3 serviços principais avulsos e 4 combos. Arraste para o lado para ver todos e toque em “Adicionar” para montar seu agendamento. Valores: consultar — o Marcos confirma o valor no WhatsApp.</p>
-      </div>
-    </div>
     <div class="cat-row">
       <div>
         <h3 class="cat-head">Serviços principais</h3>
@@ -752,7 +745,7 @@ $("loginForm").addEventListener("submit", function(e){
   }
   function go(n){ idx = (n+slides)%slides; render(); }
   function next(){ go(idx+1); }
-  function start(){ if(reduceMotion || timer) return; timer = setInterval(next, 3200); }
+  function start(){ if(reduceMotion || timer) return; timer = setInterval(next, 4500); }
   function stop(){ if(timer){ clearInterval(timer); timer=null; } }
   function pause(){ stop(); if(resumeTimer) clearTimeout(resumeTimer); resumeTimer = setTimeout(start, 6000); }
   $("carPrev").addEventListener("click", function(){ go(idx-1); pause(); });
@@ -761,13 +754,15 @@ $("loginForm").addEventListener("submit", function(e){
   car.addEventListener("mouseenter", stop);
   car.addEventListener("mouseleave", start);
   var tx = null;
-  car.addEventListener("touchstart", function(e){ tx = e.changedTouches[0].clientX; }, {passive:true});
+  car.addEventListener("touchstart", function(e){ stop(); if(resumeTimer) clearTimeout(resumeTimer); tx = e.changedTouches[0].clientX; }, {passive:true});
   car.addEventListener("touchend", function(e){
-    if(tx===null) return;
+    if(tx===null){ pause(); return; }
     var dx = e.changedTouches[0].clientX - tx;
-    if(Math.abs(dx) > 40){ if(dx < 0) next(); else go(idx-1); pause(); }
+    if(Math.abs(dx) > 40){ if(dx < 0) next(); else go(idx-1); }
+    pause();
     tx = null;
   }, {passive:true});
+  document.addEventListener("visibilitychange", function(){ if(document.hidden) stop(); else start(); });
   render();
   start();
 })();
