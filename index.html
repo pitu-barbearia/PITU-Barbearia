@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Marcos Barber — barbearia em Maringá, Serra/ES. Veja os serviços, escolha data e horário e agende pelo WhatsApp.">
 <link rel="icon" href="data:,">
-<title>Marcos Barber — Público</title>
+<title>Marcos — Público</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -154,16 +154,33 @@ footer a{color:var(--gold2);font-weight:700;text-decoration:none}
 @media(max-width:760px){.bottomnav{display:flex}}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--gold);color:#1A1405;font-weight:800;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:60;font-size:14px;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* LOGIN — ÁREA DO MARCOS */
+.brand-name{cursor:pointer}
+.logo{cursor:pointer;background:none;border:none;color:inherit;text-align:left;padding:0}
+.login-overlay{position:fixed;inset:0;z-index:80;background:rgba(5,5,5,.78);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.login-overlay.open{display:flex}
+.login-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px;width:100%;max-width:380px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.login-card h3{margin:0 0 4px;font-family:"Playfair Display",serif;font-size:24px}
+.login-card .hint{color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.5}
+.login-card .field input{background:var(--bg2)}
+.login-err{color:#FF9B8A;font-size:13.5px;margin:0 0 12px;display:none}
+.btn-login{width:100%;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1A1405;border:none;border-radius:12px;padding:14px;font-weight:800;font-size:15px;cursor:pointer;min-height:50px}
+.btn-login-cancel{width:100%;margin-top:10px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:12px;font-weight:700;cursor:pointer}
+.login-ok{display:none;text-align:center;padding:8px 0 2px}
+.login-ok .ok-mark{width:56px;height:56px;margin:0 auto 12px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:26px}
+.login-ok h4{margin:0 0 6px;font-family:"Playfair Display",serif;font-size:21px}
+.login-ok p{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 16px}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="logo" href="#inicio">
+    <button type="button" class="logo" id="openLoginTop" aria-haspopup="dialog" title="Área do Marcos — entrar">
       <span class="logo-mark">M</span>
-      <span><b>MARCOS BARBER</b><span>Barbearia • Serra/ES</span></span>
-    </a>
+      <span><b>MARCOS</b><span>Barbearia • Serra/ES</span></span>
+    </button>
     <nav>
       <a href="#servicos">Serviços</a>
       <a href="#galeria">Galeria</a>
@@ -180,7 +197,7 @@ footer a{color:var(--gold2);font-weight:700;text-decoration:none}
   <div class="hero-content">
     <div class="hero-in">
       <p class="kicker">Marcos Vinícius • Pitu</p>
-      <h1>Marcos <em>Barber</em></h1>
+      <h1><span class="brand-name" id="openLoginHero" role="button" tabindex="0" title="Área do Marcos — entrar">Marcos</span></h1>
       <p class="sub">Cabelo, barba e sobrancelha com acabamento de alto nível em Maringá, na Serra. Escolha os serviços, o dia e o horário — e confirme em segundos pelo WhatsApp.</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="#agendar">✂ AGENDAR HORÁRIO</a>
@@ -372,6 +389,33 @@ footer a{color:var(--gold2);font-weight:700;text-decoration:none}
   <a class="cta" href="#agendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar</a>
   <a href="https://wa.me/5527981050591" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>WhatsApp</a>
 </nav>
+
+<!-- LOGIN — ÁREA DO MARCOS -->
+<div class="login-overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="login-card">
+    <form id="loginForm" novalidate>
+      <h3 id="loginTitle">Área do Marcos</h3>
+      <p class="hint">Acesso restrito. Insira a chave de acesso e a senha para entrar.</p>
+      <div class="field">
+        <label for="loginKey">Chave de acesso</label>
+        <input id="loginKey" type="text" autocomplete="username" placeholder="Digite a chave de acesso">
+      </div>
+      <div class="field">
+        <label for="loginPass">Senha</label>
+        <input id="loginPass" type="password" autocomplete="current-password" placeholder="Digite a senha">
+      </div>
+      <p class="login-err" id="loginErr">Chave de acesso ou senha incorretos. Confira e tente de novo.</p>
+      <button type="submit" class="btn-login">Entrar</button>
+      <button type="button" class="btn-login-cancel" id="loginCancel">Cancelar</button>
+    </form>
+    <div class="login-ok" id="loginOk">
+      <div class="ok-mark">🔒</div>
+      <h4>Área do Marcos</h4>
+      <p>Por segurança, esta vitrine pública não confere a chave nem a senha: o acesso é feito no sistema completo da barbearia, onde você gerencia agenda, serviços, preços e disponibilidade.</p>
+      <button type="button" class="btn-login" id="loginOkClose">Entendi</button>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -574,6 +618,38 @@ function fallbackCopy(txt){
   var ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
   document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(e){} document.body.removeChild(ta);
 }
+
+/* ---------- Login — Área do Marcos ---------- */
+function openLogin(){
+  $("loginOverlay").classList.add("open");
+  $("loginForm").style.display = "block";
+  $("loginOk").style.display = "none";
+  $("loginErr").style.display = "none";
+  setTimeout(function(){ $("loginKey").focus(); }, 50);
+}
+function closeLogin(){
+  $("loginOverlay").classList.remove("open");
+  $("loginPass").value = "";
+}
+$("openLoginTop").addEventListener("click", openLogin);
+$("openLoginHero").addEventListener("click", openLogin);
+$("openLoginHero").addEventListener("keydown", function(e){ if(e.key==="Enter" || e.key===" "){ e.preventDefault(); openLogin(); } });
+$("loginCancel").addEventListener("click", closeLogin);
+$("loginOkClose").addEventListener("click", closeLogin);
+$("loginOverlay").addEventListener("click", function(e){ if(e.target === $("loginOverlay")) closeLogin(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeLogin(); });
+$("loginForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!$("loginKey").value.trim() || !$("loginPass").value){
+    $("loginErr").textContent = "Preencha a chave de acesso e a senha.";
+    $("loginErr").style.display = "block";
+    return;
+  }
+  $("loginErr").style.display = "none";
+  $("loginPass").value = "";
+  $("loginForm").style.display = "none";
+  $("loginOk").style.display = "block";
+});
 
 /* ---------- Init ---------- */
 renderFilters();
