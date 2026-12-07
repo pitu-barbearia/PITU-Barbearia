@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" width="480" height="560" role="img" aria-label="Logo Marcos Barbearia">
+  <rect x="4" y="4" width="472" height="552" rx="28" fill="#0B0B0C" stroke="#C9A227" stroke-width="3"/>
+  <circle cx="240" cy="190" r="128" fill="none" stroke="#C9A227" stroke-width="6"/>
+  <circle cx="240" cy="190" r="110" fill="none" stroke="#C9A227" stroke-width="2" opacity=".65"/>
+  <text x="240" y="232" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="122" fill="#EAC95C">M</text>
+  <path d="M150 300 h180" stroke="#C9A227" stroke-width="3"/>
+  <circle cx="240" cy="300" r="6" fill="#C9A227"/>
+  <text x="240" y="380" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="44" letter-spacing="6" fill="#FFFFFF">MARCOS</text>
+  <text x="240" y="428" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="30" letter-spacing="10" fill="#EAC95C">BARBEARIA</text>
+  <text x="240" y="486" text-anchor="middle" font-family="Georgia, serif" font-size="20" letter-spacing="4" fill="#B3AA97">MARINGÁ • SERRA / ES</text>
+</svg>
